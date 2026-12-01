@@ -178,6 +178,8 @@ function setupDownloads() {
     const generatedName = document.getElementById('generatedDownloadName');
     const generatedButton = document.getElementById('generatedDownloadButton');
     const generatedStatus = document.getElementById('generatedDownloadStatus');
+    const urlInput = document.getElementById('urlDownloadUrl');
+    const urlButton = document.getElementById('urlDownloadButton');
 
     generatedButton.addEventListener('click', () => {
         try {
@@ -189,6 +191,15 @@ function setupDownloads() {
             generatedStatus.textContent = `Started generated download: ${fileName}`;
         } catch (error) {
             generatedStatus.textContent = error.message;
+            toast(error.message);
+        }
+    });
+
+    urlButton.addEventListener('click', () => {
+        try {
+            const url = requireValue(urlInput.value, 'URL');
+            triggerDownload(url, '');
+        } catch (error) {
             toast(error.message);
         }
     });
