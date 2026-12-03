@@ -446,6 +446,10 @@ a {
     gap: 20px;
 }
 
+.catalog .feature-card + .feature-card {
+    margin-top: 16px;
+}
+
 .feature-card-demo {
     display: flex;
     flex-direction: column;
